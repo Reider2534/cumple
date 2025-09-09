@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Libro de Aventuras 🎈</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Caveat:wght@400;600;700&family=Permanent+Marker&family=Schoolbell&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kalam', cursive;
+            background: linear-gradient(135deg, #87CEEB 0%, #98D8E8 30%, #B0E0E6 70%, #87CEEB 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Partículas flotantes */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-particle {
+            color: #ff6b6b;
+            font-size: 20px;
+            animation: floatParticle 8s linear infinite;
+        }
+
+        .star-particle {
+            color: #ffd93d;
+            font-size: 16px;
+            animation: floatParticle 10s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Rayos de sol */
+        .sunray {
+            position: fixed;
+            width: 3px;
+            height: 100vh;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.3), transparent);
+            top: 0;
+            opacity: 0;
+            animation: sunrayPass 15s linear infinite;
+            transform: rotate(15deg);
+        }
+
+        @keyframes sunrayPass {
+            0% { left: -10px; opacity: 0; }
+            5% { opacity: 0.6; }
+            95% { opacity: 0.6; }
+            100% { left: 100%; opacity: 0; }
+        }
+
+        /* Nubes flotantes mejoradas */
+        .cloud {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            opacity: 0.6;
+            animation: cloudFloat 20s linear infinite;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+
+        .cloud:before {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+        }
+
+        .cloud1 {
+            width: 80px;
+            height: 30px;
+            top: 20%;
+            left: -100px;
+        }
+
+        .cloud1:before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud2 {
+            width: 100px;
+            height: 40px;
+            top: 60%;
+            left: -120px;
+            animation-delay: -10s;
+        }
+
+        .cloud2:before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 15px;
+        }
+
+        @keyframes cloudFloat {
+            0% { left: -120px; }
+            100% { left: calc(100% + 120px); }
+        }
+
+        /* Casa flotante de UP */
+        .floating-house {
+            position: fixed;
+            top: 15%;
+            right: 10px;
+            z-index: 5;
+            animation: houseFloat 8s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        .house {
+            width: 60px;
+            height: 40px;
+            background: #8B4513;
+            position: relative;
+            border-radius: 3px;
+        }
+
+        .house:before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -5px;
+            width: 0;
+            height: 0;
+            border-left: 35px solid transparent;
+            border-right: 35px solid transparent;
+            border-bottom: 25px solid #ff6b6b;
+        }
+
+        .house-balloons {
+            position: absolute;
+            top: -60px;
+            left: 20px;
+        }
+
+        .house-balloon {
+            position: absolute;
+            width: 8px;
+            height: 12px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+
+        .house-balloon:nth-child(1) { background: #ff6b6b; top: 0; left: 0; }
+        .house-balloon:nth-child(2) { background: #4ecdc4; top: -5px; left: 5px; }
+        .house-balloon:nth-child(3) { background: #ffd93d; top: -3px; left: 10px; }
+        .house-balloon:nth-child(4) { background: #45b7d1; top: -8px; left: 15px; }
+
+        .house-strings {
+            position: absolute;
+            top: 12px;
+            left: 0;
+            width: 20px;
+            height: 50px;
+            background: linear-gradient(to right, 
+                transparent 0%, 
+                #333 2%, 
+                transparent 4%,
+                transparent 20%,
+                #333 22%,
+                transparent 24%,
+                transparent 40%,
+                #333 42%,
+                transparent 44%,
+                transparent 60%,
+                #333 62%,
+                transparent 64%,
+                transparent 100%);
+        }
+
+        @keyframes houseFloat {
+            0%, 100% { transform: translateY(0px) rotate(1deg); }
+            25% { transform: translateY(-15px) rotate(-1deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+            75% { transform: translateY(-12px) rotate(-1deg); }
+        }
+
+        /* Globos mejorados */
+        .balloons {
+            position: fixed;
+            top: 10px;
+            right: 100px;
+            z-index: 5;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: balloonFloat 4s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+
+        .balloon:before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100px;
+            background: #8B4513;
+        }
+
+        .balloon1 { background: #ff6b6b; animation-delay: 0s; top: 0px; left: 0px; }
+        .balloon2 { background: #4ecdc4; animation-delay: -1s; top: 20px; left: 30px; }
+        .balloon3 { background: #45b7d1; animation-delay: -2s; top: 10px; left: 60px; }
+        .balloon4 { background: #ffd93d; animation-delay: -3s; top: 30px; left: 90px; }
+
+        @keyframes balloonFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(2deg); }
+            50% { transform: translateY(-5px) rotate(-2deg); }
+            75% { transform: translateY(-15px) rotate(1deg); }
+        }
+
+        /* Globo que se escapa ocasionalmente */
+        .escaping-balloon {
+            position: fixed;
+            width: 40px;
+            height: 50px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            background: #ff9ff3;
+            z-index: 999;
+            opacity: 0;
+            animation: balloonEscape 12s ease-out infinite;
+        }
+
+        @keyframes balloonEscape {
+            0% { 
+                opacity: 1; 
+                transform: translateY(0) rotate(0deg) scale(1);
+                left: 20%;
+                bottom: 10%;
+            }
+            100% { 
+                opacity: 0; 
+                transform: translateY(-100vh) rotate(15deg) scale(0.3);
+                left: 25%;
+            }
+        }
+
+        /* Libro principal con animación de apertura mejorada */
+        .adventure-book {
+            background: linear-gradient(145deg, #8B4513, #A0522D);
+            width: 95%;
+            max-width: 900px;
+            height: 800px;
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.3),
+                inset 0 2px 0 rgba(255,255,255,0.2),
+                inset 0 -2px 0 rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            animation: bookOpenDramatic 3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 8px solid #654321;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes bookOpenDramatic {
+            0% {
+                transform: translateY(-100vh) rotateX(90deg) rotateY(45deg) scale(0.2);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(-20px) rotateX(10deg) rotateY(5deg) scale(1.1);
+                opacity: 0.8;
+            }
+            80% {
+                transform: translateY(10px) rotateX(-5deg) rotateY(-2deg) scale(0.95);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(0) rotateX(0deg) rotateY(0deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Páginas con efecto parallax */
+        .book-pages {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            background: linear-gradient(145deg, #FFF8DC, #FFFACD);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 
+                inset 0 0 20px rgba(139, 69, 19, 0.1),
+                0 5px 15px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            transform-style: preserve-3d;
+        }
+
+        /* Título con efectos mejorados */
+        .book-title {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 3em;
+            color: #8B4513;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 
+                3px 3px 6px rgba(0,0,0,0.3),
+                0 0 20px rgba(255,215,0,0.5);
+            transform: rotate(-2deg);
+            animation: titleBounceEnhanced 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) 1s both;
+        }
+
+        @keyframes titleBounceEnhanced {
+            0% {
+                transform: scale(0) rotate(-2deg) translateY(-50px);
+                opacity: 0;
+                filter: blur(10px);
+            }
+            60% {
+                transform: scale(1.3) rotate(-2deg) translateY(10px);
+                opacity: 0.8;
+                filter: blur(2px);
+            }
+            80% {
+                transform: scale(0.9) rotate(-2deg) translateY(-5px);
+                opacity: 0.95;
+                filter: blur(1px);
+            }
+            100% {
+                transform: scale(1) rotate(-2deg) translateY(0);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        .book-subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8em;
+            color: #654321;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+            opacity: 0;
+            animation: typeWriter 2s steps(40) 2.5s both;
+        }
+
+        @keyframes typeWriter {
+            0% { 
+                opacity: 1;
+                width: 0; 
+                border-right: 2px solid #654321;
+            }
+            100% { 
+                opacity: 1;
+                width: 100%; 
+                border-right: none;
+            }
+        }
+
+        /* Sección de foto mejorada */
+        .photo-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 3px dashed #DEB887;
+            position: relative;
+        }
+
+        /* Elementos decorativos adicionales */
+        .tape {
+            position: absolute;
+            width: 80px;
+            height: 25px;
+            background: rgba(255, 220, 177, 0.8);
+            transform: rotate(-15deg);
+            top: -12px;
+            left: 30px;
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .tape:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 3px,
+                rgba(0,0,0,0.1) 3px,
+                rgba(0,0,0,0.1) 6px
+            );
+        }
+
+        .paper-clip {
+            position: absolute;
+            width: 15px;
+            height: 40px;
+            border: 3px solid #C0C0C0;
+            border-radius: 8px 8px 2px 2px;
+            top: 10px;
+            right: 20px;
+            transform: rotate(10deg);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+
+        /* Marco de foto con múltiples efectos */
+        .photo-frame-up {
+            width: 250px;
+            height: 250px;
+            border: 10px solid #fff;
+            border-radius: 10px;
+            margin: 0 auto 20px;
+            box-shadow: 
+                0 8px 16px rgba(0,0,0,0.2),
+                inset 0 0 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            transform: rotate(-3deg);
+            animation: photoFloat 6s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-frame-up:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 
+                0 15px 30px rgba(0,0,0,0.3),
+                inset 0 0 20px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: rotate(-3deg) scale(1); }
+            50% { transform: rotate(-1deg) scale(1.02); }
+        }
+
+        /* Efecto polaroid revelándose */
+        .photo-placeholder-up {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder-up::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            animation: photoReveal 4s ease-in-out infinite;
+        }
+
+        @keyframes photoReveal {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        /* Chinchetas mejoradas */
+        .pin {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ff6b6b, #cc5555);
+            border-radius: 50%;
+            box-shadow: 
+                0 3px 6px rgba(0,0,0,0.3),
+                inset 0 2px 4px rgba(255,255,255,0.3);
+            z-index: 10;
+            animation: pinGlow 3s ease-in-out infinite alternate;
+        }
+
+        .pin:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+        }
+
+        @keyframes pinGlow {
+            0% { box-shadow: 0 3px 6px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.3); }
+            100% { box-shadow: 0 3px 6px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.3), 0 0 15px rgba(255,107,107,0.5); }
+        }
+
+        .pin1 { top: -10px; left: 20px; }
+        .pin2 { top: -10px; right: 20px; }
+        .pin3 { bottom: -10px; left: 30px; }
+        .pin4 { bottom: -10px; right: 30px; }
+
+        /* Notas adhesivas interactivas */
+        .sticky-note {
+            background: #ffeb3b;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transform: rotate(2deg);
+            font-family: 'Schoolbell', cursive;
+            font-size: 1.2em;
+            color: #333;
+            position: relative;
+            display: inline-block;
+            max-width: 300px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .sticky-note:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            z-index: 50;
+        }
+
+        .sticky-note:nth-child(even) {
+            transform: rotate(-2deg);
+            background: #ff9800;
+            color: white;
+        }
+
+        .sticky-note:nth-child(even):hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .sticky-note::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        /* Texto con efecto de escritura mejorado */
+        .story-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            border-left: 8px solid #4ecdc4;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .story-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .story-text {
+            font-family: 'Kalam', cursive;
+            font-size: 1.3em;
+            color: #34495e;
+            line-height: 1.8;
+            margin: 15px 0;
+            text-align: justify;
+            opacity: 0;
+            animation: slideInWithFade 1.5s ease-out forwards;
+        }
+
+        .story-text:nth-child(2) { animation-delay: 0.5s; }
+        .story-text:nth-child(3) { animation-delay: 1s; }
+        .story-text:nth-child(4) { animation-delay: 1.5s; }
+        .story-text:nth-child(5) { animation-delay: 2s; }
+        .story-text:nth-child(6) { animation-delay: 2.5s; }
+
+        @keyframes slideInWithFade {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) translateY(20px);
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        /* Lista de sueños mejorada */
+        .dreams-list {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            border: 3px solid #e74c3c;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .dreams-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5em;
+            color: #e74c3c;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .dream-item {
+            font-family: 'Kalam', cursive;
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin: 12px 0;
+            padding: 10px 0;
+            border-bottom: 2px dotted #bdc3c7;
+            position: relative;
+            opacity: 0;
+            animation: checklistAppearEnhanced 1s ease-out forwards;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dream-item:hover {
+            color: #e74c3c;
+            transform: translateX(10px);
+            background: rgba(231, 76, 60, 0.1);
+            padding-left: 15px;
+            border-radius: 8px;
+        }
+
+        .dream-item:nth-child(2) { animation-delay: 0.3s; }
+        .dream-item:nth-child(3) { animation-delay: 0.6s; }
+        .dream-item:nth-child(4) { animation-delay: 0.9s; }
+        .dream-item:nth-child(5) { animation-delay: 1.2s; }
+        .dream-item:nth-child(6) { animation-delay: 1.5s; }
+        .dream-item:nth-child(7) { animation-delay: 1.8s; }
+
+        @keyframes checklistAppearEnhanced {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) scale(0.8);
+            }
+            60% {
+                opacity: 0.8;
+                transform: translateX(10px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .dream-item::before {
+            content: '🎈';
+            margin-right: 10px;
+            font-size: 1.2em;
+            animation: balloonBob 2s ease-in-out infinite;
+        }
+
+        @keyframes balloonBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* Mensaje final con efectos espectaculares */
+        .final-message {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 
+                0 10px 20px rgba(0,0,0,0.2),
+                inset 0 0 50px rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            animation: finalGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes finalGlow {
+            0% { box-shadow: 0 10px 20px rgba(0,0,0,0.2), inset 0 0 50px rgba(255,255,255,0.1); }
+            100% { box-shadow: 0 15px 30px rgba(255,107,107,0.4), inset 0 0 80px rgba(255,255,255,0.2); }
+        }
+
+        .final-message::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s linear infinite;
+        }
+
+        .final-message::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .final-text {
+            font-family: 'Caveat', cursive;
+            font-size: 2em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Firma mejorada */
+        .signature-up {
+            text-align: right;
+            margin: 30px 0;
+            font-family: 'Caveat', cursive;
+            font-size: 1.8em;
+            color: #8B4513;
+            transform: rotate(-5deg);
+            opacity: 0;
+            animation: signatureWrite 2s ease-out 3s both;
+        }
+
+        @keyframes signatureWrite {
+            0% {
+                opacity: 0;
+                transform: rotate(-5deg) scale(0.5);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: rotate(-5deg) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* Responsive mejorado */
+        @media (max-width: 768px) {
+            .adventure-book {
+                width: 98%;
+                height: auto;
+                min-height: 700px;
+            }
+            
+            .book-title {
+                font-size: 2.2em;
+            }
+            
+            .photo-frame-up {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .story-text, .dream-item {
+                font-size: 1.1em;
+            }
+            
+            .balloons, .floating-house {
+                display: none;
+            }
+            
+            .particle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Rayos de sol -->
+    <div class="sunray" style="animation-delay: 0s;"></div>
+    <div class="sunray" style="animation-delay: 5s; left: 30%;"></div>
+    <div class="sunray" style="animation-delay: 10s; left: 70%;"></div>
+
+    <!-- Nubes flotantes -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <!-- Casa flotante de UP -->
+    <div class="floating-house">
+        <div class="house-balloons">
+            <div class="house-balloon"></div>
+            <div class="house-balloon"></div>
+            <div class="house-balloon"></div>
+            <div class="house-balloon"></div>
+        </div>
+        <div class="house-strings"></div>
+        <div class="house"></div>
+    </div>
+
+    <!-- Globos flotantes -->
+    <div class="balloons">
+        <div class="balloon balloon1"></div>
+        <div class="balloon balloon2"></div>
+        <div class="balloon balloon3"></div>
+        <div class="balloon balloon4"></div>
+    </div>
+
+    <!-- Globo que se escapa -->
+    <div class="escaping-balloon"></div>
+
+    <div class="adventure-book">
+        <div class="book-pages">
+            <div class="book-title">Página de Aventuras</div>
+            <div class="book-subtitle">Una historia que apenas comienza... 🎈</div>
+
+            <!-- Sección de la foto -->
+            <div class="photo-section">
+                <div class="tape"></div>
+                <div class="paper-clip"></div>
+                <div class="pin pin1"></div>
+                <div class="pin pin2"></div>
+                <div class="pin pin3"></div>
+                <div class="pin pin4"></div>
+                
+                <div class="photo-frame-up">
+                    <div class="photo-placeholder-up">📸</div>
+                </div>
+            </div>
+            <!-- Lista de sueños -->
+            <div class="dreams-list">
+                <div class="dreams-title">🎂 Tu cumpleaños especial</div>
+                <div class="dream-item">Hoy es tu día especial, y aunque apenas estamos comenzando a conocernos, quiero que sepas lo importante que ya te has vuelto para mí 🎉. 
+                    Es increíble cómo una persona puede iluminar la vida de otra en tan poco tiempo.</div>
+                <div class="dream-item">En este día tan especial, mi deseo es que todos tus sueños se hagan realidad, que la felicidad te acompañe siempre, 
+                    y que sepas que hay alguien que piensa en ti con mucho cariño 🌹.</div>
+                <div class="dream-item">unque físicamente podamos estar lejos, quiero que sientas toda la calidez y el afecto que tengo para ti. 
+                    Este libro de aventuras apenas está comenzando, y espero que podamos escribir muchas páginas hermosas juntos 📖✨.</div>
+                
+            </div>
+
+            <!-- Mensaje final -->
+            <div class="final-message">
+                <div class="final-text">
+                    🎂 ¡Feliz Cumpleaños a la persona más especial! 🎂<br><br>
+                    Que este nuevo año de vida esté lleno de aventuras increíbles, 
+                    momentos mágicos, risas infinitas y todo el amor que mereces.<br><br>
+                    ¡La aventura apenas comienza! 🎈💖
+                </div>
+            </div>
+
+            <div class="signature-up">
+                Con todo mi cariño,<br>
+                Alguien que piensa mucho en ti 💕
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear partículas flotantes
+        function createParticle() {
+            const particles = ['💖', '✨', '🌟', '💕', '🎈'];
+            const particle = document.createElement('div');
+            particle.className = 'particle heart-particle';
+            particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 8000);
+        }
+
+        // Crear partículas cada 3 segundos
+        setInterval(createParticle, 3000);
+
+        // Efectos interactivos mejorados
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Crear globos al hacer clic
+            document.addEventListener('click', function(e) {
+                createFloatingBalloon(e.clientX, e.clientY);
+            });
+            
+            function createFloatingBalloon(x, y) {
+                const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#ffd93d', '#ff9ff3', '#e91e63'];
+                const balloon = document.createElement('div');
+                balloon.style.position = 'fixed';
+                balloon.style.left = x + 'px';
+                balloon.style.top = y + 'px';
+                balloon.style.width = '30px';
+                balloon.style.height = '40px';
+                balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.borderRadius = '50% 50% 50% 50% / 60% 60% 40% 40%';
+                balloon.style.pointerEvents = 'none';
+                balloon.style.zIndex = '9999';
+                balloon.style.animation = 'floatAway 3s ease-out forwards';
+                balloon.style.boxShadow = '0 5px 10px rgba(0,0,0,0.2)';
+                
+                // Crear la cuerda del globo
+                const string = document.createElement('div');
+                string.style.position = 'absolute';
+                string.style.bottom = '-20px';
+                string.style.left = '50%';
+                string.style.transform = 'translateX(-50%)';
+                string.style.width = '1px';
+                string.style.height = '30px';
+                string.style.background = '#8B4513';
+                balloon.appendChild(string);
+                
+                document.body.appendChild(balloon);
+                
+                setTimeout(() => {
+                    balloon.remove();
+                }, 3000);
+            }
+
+            // Efecto parallax para elementos
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('.photo-frame-up, .floating-house');
+                
+                parallaxElements.forEach(element => {
+                    const speed = 0.5;
+                    element.style.transform += ` translateY(${scrolled * speed}px)`;
+                });
+            });
+
+            // Hacer las notas adhesivas arrastables
+            const stickyNotes = document.querySelectorAll('.sticky-note');
+            stickyNotes.forEach(note => {
+                let isDragging = false;
+                let startX, startY, initialX, initialY;
+
+                note.addEventListener('mousedown', function(e) {
+                    isDragging = true;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    const rect = note.getBoundingClientRect();
+                    initialX = rect.left;
+                    initialY = rect.top;
+                    note.style.position = 'fixed';
+                    note.style.zIndex = '1000';
+                    note.style.cursor = 'grabbing';
+                });
+
+                document.addEventListener('mousemove', function(e) {
+                    if (isDragging) {
+                        e.preventDefault();
+                        const currentX = initialX + (e.clientX - startX);
+                        const currentY = initialY + (e.clientY - startY);
+                        note.style.left = currentX + 'px';
+                        note.style.top = currentY + 'px';
+                    }
+                });
+
+                document.addEventListener('mouseup', function() {
+                    if (isDragging) {
+                        isDragging = false;
+                        note.style.cursor = 'pointer';
+                    }
+                });
+            });
+
+            // Efectos de sonido visuales (sin audio)
+            document.querySelectorAll('.dream-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    // Crear efecto de "check" visual
+                    const check = document.createElement('span');
+                    check.textContent = '✅';
+                    check.style.position = 'absolute';
+                    check.style.right = '10px';
+                    check.style.top = '50%';
+                    check.style.transform = 'translateY(-50%) scale(0)';
+                    check.style.animation = 'checkPop 0.5s ease-out forwards';
+                    this.appendChild(check);
+                    
+                    setTimeout(() => {
+                        check.remove();
+                    }, 2000);
+                });
+            });
+
+            // Crear confeti al hacer hover en el mensaje final
+            const finalMessage = document.querySelector('.final-message');
+            finalMessage.addEventListener('mouseenter', function() {
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        createConfetti();
+                    }, i * 100);
+                }
+            });
+
+            function createConfetti() {
+                const confetti = document.createElement('div');
+                const colors = ['#ff6b6b', '#4ecdc4', '#ffd93d', '#ff9ff3', '#45b7d1'];
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '9999';
+                confetti.style.animation = 'confettiFall 3s ease-out forwards';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+            
+            // Añadir estilos dinámicos adicionales
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatAway {
+                    0% {
+                        opacity: 1;
+                        transform: translateY(0) scale(1) rotate(0deg);
+                    }
+                    100% {
+                        opacity: 0;
+                        transform: translateY(-200px) scale(0.3) rotate(180deg);
+                    }
+                }
+
+                @keyframes checkPop {
+                    0% { transform: translateY(-50%) scale(0); }
+                    50% { transform: translateY(-50%) scale(1.2); }
+                    100% { transform: translateY(-50%) scale(1); }
+                }
+
+                @keyframes confettiFall {
+                    0% {
+                        transform: translateY(-10px) rotate(0deg);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: translateY(100vh) rotate(720deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Crear más partículas iniciales
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createParticle, i * 1000);
+            }
+        });
+    </script>
+</body>
+</html>
